@@ -1,122 +1,159 @@
-/* RESET */
+/* =====================
+   RESET
+===================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: "Segoe UI", system-ui, sans-serif;
 }
 
-/* PAGE CENTERING */
+/* =====================
+   PAGE LAYOUT
+===================== */
 body {
-    background: #9face6;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1e293b, #0f172a);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 25px;
-    color: rgb(151, 0, 0);
+    gap: 20px;
+    padding: 20px;
+    color: #e5e7eb;
 }
 
+/* =====================
+   HEADING
+===================== */
 h1 {
-    color: black;
-    margin-top: 20px;
-    font-family:'Times New Roman', Times, serif;
+    font-size: 2rem;
     font-weight: 600;
+    letter-spacing: 0.5px;
+    text-align: center;
 }
 
-/* FORM */
+/* =====================
+   FORM
+===================== */
 .weatherForm {
-    margin-top: 25px;
+    width: 100%;
+    max-width: 420px;
     display: flex;
     gap: 10px;
 }
 
 .cityInput {
-    padding: 12px 15px;
-    border-radius: 12px;
-    border: none;
+    flex: 1;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    font-size: 1rem;
     outline: none;
-    width: 200px;
-    font-size: 16px;
+    transition: 0.3s;
+}
+
+.cityInput:focus {
+    border-color: #38bdf8;
 }
 
 .weatherForm button {
-    padding: 12px 18px;
-    border-radius: 12px;
+    padding: 14px 20px;
+    border-radius: 8px;
     border: none;
-    background: #0088ff;
-    color: rgb(0, 0, 0);
-    font-size: 16px;
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
     transition: 0.3s ease;
 }
 
 .weatherForm button:hover {
-    background: #006fcf;
+    background: #0ea5e9;
 }
 
-/* CARD */
+/* =====================
+   WEATHER CARD
+===================== */
 .card {
-    width: 300px;
-    padding: 25px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
-    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    background: #020617;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
     flex-direction: column;
-    gap: 25px;
-
-    /* hidden by default */
-    /* opacity: 0; */
-    transform: translateY(20px);
-    pointer-events: none;
-    transition: 0.5s ease;
+    align-items: center;
+    gap: 16px;
+    color: #f8fafc;
 }
 
-/* CARD ACTIVE (JS will add this) */
-.card.active {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
-/* TEXT STYLES */
-.cityDisplay {
-    color: rgb(151, 0, 0);
-    font-size: 26px;
+/* =====================
+   TEXT INSIDE CARD
+===================== */
+.card .cityDisplay {
+    font-size: 1.5rem;
     font-weight: 600;
 }
 
-.tempDisplay {
-    font-size: 42px;
+.card .tempDisplay {
+    font-size: 3rem;
     font-weight: 700;
-    margin: 10px 0;
+    color: #38bdf8;
 }
 
-.humidityDisplay,
-.descDisplay {
-    font-size: 25px;
-    opacity: 0.9;
-    /* margin: 5px 0; */
+.card .descDisplay,
+.card .humidityDisplay {
+    font-size: 1rem;
+    opacity: 0.85;
 }
 
-/* WEATHER EMOJI */
-.weatheremoji {
-    font-size: 60px;
-    /* margin: 10px 0; */
-}
-
-/* ERROR MESSAGE */
+/* =====================
+   ERROR MESSAGE
+===================== */
 .errorDisplay {
-    /* margin-top: 10px; */
-    color: black;
-    font-size: 14px;
+    font-size: 0.95rem;
+    color: #f87171;
 }
 
-/* SMALL SCREEN */
-@media (max-width: 400px) {
+/* =====================
+   MOBILE RESPONSIVE
+===================== */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .weatherForm {
+        flex-direction: column;
+    }
+
+    .weatherForm button {
+        width: 100%;
+    }
+
     .card {
-        width: 90%;
+        padding: 20px;
+    }
+
+    .card .tempDisplay {
+        font-size: 2.5rem;
+    }
+}
+
+/* =====================
+   TABLET RESPONSIVE
+===================== */
+@media (min-width: 481px) and (max-width: 768px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        max-width: 460px;
     }
 }
